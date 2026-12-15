@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>EngiLocal Open Analytical Benchmarks &amp; 43-Tool Engineering Cleanroom</title>
+  <meta name="description" content="Open analytical verification benchmarks for 43 deterministic browser-RAM engineering, scientific plotting, 300-DPI TIFF, LaTeX TikZ, IPC-2221, ISO 286, and VDI 2230 workbenches." />
+  <link rel="canonical" href="https://end-957.github.io/engilocal-benchmarks/" />
+  <style>
+    body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; background: #f4f2eb; color: #161615; max-width: 940px; margin: 0 auto; padding: 28px 20px 60px; line-height: 1.6; }
+    header { background: #161615; color: #f4f2eb; padding: 22px 24px; border-top: 4px solid #c84420; margin-bottom: 24px; }
+    header h1 { margin: 0 0 8px; font-size: 1.55rem; }
+    header p { margin: 0; color: #cbd5e1; font-size: 0.95rem; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+    .btn { display: inline-block; padding: 9px 16px; font-weight: 700; font-size: 0.88rem; text-decoration: none; border: 1.5px solid #161615; }
+    .btn-primary { background: #c84420; border-color: #c84420; color: #ffffff; }
+    .btn-light { background: #f4f2eb; color: #161615; }
+    .card { background: #ffffff; border: 1.5px solid #161615; padding: 18px 20px; margin-bottom: 20px; }
+    h2 { margin: 0 0 10px; font-size: 1.18rem; border-bottom: 1px solid #e2dfd5; padding-bottom: 6px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.86rem; margin-top: 8px; }
+    th, td { border: 1px solid #cbc8bc; padding: 7px 9px; text-align: left; }
+    th { background: #ece9df; }
+    code { font-family: Consolas, Menlo, monospace; font-size: 0.83rem; background: #f1efe8; padding: 1px 5px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(270px, 1fr)); gap: 12px; }
+    .link-box { border: 1px solid #cbc8bc; padding: 10px 12px; background: #faf9f5; }
+    .link-box a { color: #c84420; font-weight: 700; text-decoration: none; }
+    .link-box a:hover { text-decoration: underline; }
+    .link-box p { margin: 4px 0 0; font-size: 0.81rem; color: #4b5563; }
+  </style>
+</head>
+<body>
+  <header>
+    <div style="font-family:Consolas,monospace;font-size:0.78rem;color:#fb923c;font-weight:700">OPEN ANALYTICAL VERIFICATION PORTAL // v9.2</div>
+    <h1>EngiLocal — 43 Deterministic Browser-RAM Engineering &amp; Scientific Workbenches</h1>
+    <p>Zero file uploads for 39 local workbenches &middot; Closed-form ISO / VDI / IPC equations verified against analytical invariants &middot; True binary 300/600-DPI TIFF 6.0 &amp; compilable LaTeX TikZ.</p>
+    <div class="cta-row">
+      <a class="btn btn-primary" href="https://engilocal.dev/">Launch Live 43-Tool Cleanroom &rarr;</a>
+      <a class="btn btn-light" href="https://engilocal.dev/solutions/">Browse 30 Standard &amp; Alternative Guides</a>
+      <a class="btn btn-light" href="https://github.com/End-957/engilocal-benchmarks">View Python Verification Script</a>
+    </div>
+  </header>
+
+  <div class="card">
+    <h2>1. Live Visual Proof — 2-Second Deterministic Engineering Workflows</h2>
+    <p><img src="https://engilocal.dev/assets/promo/01_2Second_Engineering_Miracles_Animated.gif" alt="EngiLocal 4-Workflow Demonstration" style="max-width:100%;border:1px solid #161615" /></p>
+  </div>
+
+  <div class="card">
+    <h2>2. Closed-Form Analytical Benchmark Matrix (Verified via <code>verify_benchmarks.py</code>)</h2>
+    <table>
+      <thead>
+        <tr><th>Standard / Domain</th><th>Reference Test Case</th><th>Analytical Invariant</th><th>Measured Residual</th></tr>
+      </thead>
+      <tbody>
+        <tr><td><strong>Baseline TIFF 6.0</strong></td><td>Elsevier 300-DPI RGB Header</td><td>IFD Tags <code>282=300/1</code>, <code>283=300/1</code>, <code>296=2</code></td><td>Exact byte match</td></tr>
+        <tr><td><strong>IPC-2221 Copper</strong></td><td>3 A, &Delta;T=10 &deg;C, 1 oz Int vs Ext</td><td>Width ratio <code>2^(1/0.725) = 2.6003x</code></td><td><code>&lt; 1e-5</code></td></tr>
+        <tr><td><strong>ISO 286-2 Fits</strong></td><td>&empty;25 mm <code>H7/g6</code> &amp; <code>H7/p6</code></td><td>Clearance <code>+7..+41 &mu;m</code>; Interference <code>-1..-35 &mu;m</code></td><td><code>0 &mu;m</code> (exact table)</td></tr>
+        <tr><td><strong>ISO 281 Bearings</strong></td><td>Ball Bearing Load Halved (<code>P &rarr; P/2</code>)</td><td>Fatigue life scales by <code>2^3 = 8.000000x</code></td><td><code>&lt; 1e-11</code></td></tr>
+        <tr><td><strong>Colebrook-White</strong></td><td>Turbulent Pipe Flow (60 L/min, &empty;20 mm)</td><td>Implicit friction residual <code>|LHS - RHS|</code></td><td><code>&lt; 1e-11</code></td></tr>
+        <tr><td><strong>5x Plot Digitizer</strong></td><td>Linear-X / Log10-Y Midpoint Mapping</td><td><code>[10..1000]</code> midpoint maps to <code>Y = 100.0</code></td><td><code>&lt; 1e-10</code></td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="card">
+    <h2>3. Popular No-Subscription &amp; Cross-Platform Engineering Workflows</h2>
+    <div class="grid">
+      <div class="link-box">
+        <a href="https://engilocal.dev/solutions/saturn-pcb-toolkit-mac-linux-browser-alternative/">Saturn PCB Toolkit on Mac &amp; Linux &rarr;</a>
+        <p>Run IPC-2221 external/internal trace width, &Delta;T, and mV drop natively in offline browser RAM.</p>
+      </div>
+      <div class="link-box">
+        <a href="https://engilocal.dev/solutions/webplotdigitizer-alternative-multi-curve-common-x/">Offline Plot Digitizer (51-Pt Shared-X) &rarr;</a>
+        <p>5x pixel loupe + RGB auto-trace that aligns Series A &amp; B onto identical X points for direct subtraction.</p>
+      </div>
+      <div class="link-box">
+        <a href="https://engilocal.dev/solutions/elsevier-300-dpi-tiff-figure-converter/">Elsevier &amp; Nature 300/600-DPI .TIFF &rarr;</a>
+        <p>Stitch (a)(b)(c)(d) panels at 90/140/190 mm and encode genuine binary Baseline TIFF 6.0 headers.</p>
+      </div>
+      <div class="link-box">
+        <a href="https://engilocal.dev/solutions/mathpix-snip-alternative-no-subscription-table-latex-ocr/">No-Subscription Table &amp; LaTeX OCR &rarr;</a>
+        <p>Paste scanned datasheet tables or equations (Ctrl+V) and pipe directly to Booktabs or Vector SVG plots.</p>
+      </div>
+      <div class="link-box">
+        <a href="https://engilocal.dev/solutions/adobe-acrobat-alternative-borderless-pdf-table-to-latex/">Borderless 2-Col PDF to LaTeX Booktabs &rarr;</a>
+        <p>Reconstruct three-line academic PDF tables locally from X/Y glyph coordinates with 0-byte upload.</p>
+      </div>
+      <div class="link-box">
+        <a href="https://engilocal.dev/solutions/boltulator-mitcalc-alternative-vdi-2230-bolt-torque-preload/">VDI 2230 Metric Bolt Torque &amp; Preload &rarr;</a>
+        <p>M3–M30 Class 8.8/10.9/12.9 tightening torque, clamp force, and combined von Mises root stress.</p>
+      </div>
+    </div>
+  </div>
+</body>
+</html>
