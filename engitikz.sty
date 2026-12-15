@@ -1,0 +1,64 @@
+%% engitikz.sty — Native Zero-Shell-Escape LuaLaTeX Block & Control-Loop Package
+%% Companion to EngiLocal Diagram Studio (https://engilocal.dev/tools/scientific-flowchart-architecture-svg-studio/)
+%% License: MIT · Compiles natively in Overleaf / TeX Live with Compiler = LuaLaTeX (no --shell-escape required).
+%%
+%% Quick Overleaf Usage Example:
+%%   \documentclass{article}
+%%   \usepackage{engitikz}
+%%   \begin{document}
+%%   \engidiagram[Feedback Sensor $H(s)$ [-]]{Reference $R(s)$ | Setpoint ;; Controller $C(s)$ | PID Law ;; Plant $G(s)$ | 2nd-Order ;; Output $Y(s)$ | Response}
+%%   \end{document}
+
+\NeedsTeXFormat{LaTeX2e}
+\ProvidesPackage{engitikz}[2026/12/16 v1.0 Deterministic LuaLaTeX Block & Control-Loop Generator]
+\RequirePackage{ifluatex}
+\ifluatex\else
+  \PackageError{engitikz}{Please set your LaTeX compiler to LuaLaTeX}{engitikz uses native \string\directlua\space without --shell-escape.}
+\fi
+\RequirePackage{tikz}
+\RequirePackage{luacode}
+\usetikzlibrary{positioning,arrows.meta}
+
+\begin{luacode*}
+engitikz = engitikz or {}
+local function trim(s) return (s:gsub('^%s+', ''):gsub('%s+$', '')) end
+
+function engitikz.render(feedback, spec, orient)
+  local stages = {}
+  for item in string.gmatch(spec, '([^;]+)') do
+    local clean = trim(item)
+    if #clean > 0 then
+      local bar = string.find(clean, '|', 1, true)
+      if bar then
+        table.insert(stages, { title = trim(clean:sub(1, bar - 1)), sub = trim(clean:sub(bar + 1)) })
+      else
+        table.insert(stages, { title = clean, sub = '' })
+      end
+    end
+  end
+  if #stages == 0 then return end
+  local dir_opt = (orient == 'v') and 'below=0.7cm of' or 'right=0.9cm of'
+  tex.sprint('\\begin{tikzpicture}[block/.style={rectangle,draw=black,thick,align=center,minimum height=1.1cm,minimum width=2.8cm,inner sep=5pt},arrow/.style={-{Latex[length=2.4mm]},thick}]')
+  for i, st in ipairs(stages) do
+    local pos = (i == 1) and '' or (', ' .. dir_opt .. ' n' .. tostring(i - 2))
+    local lbl = (#st.sub > 0) and ('\\textbf{' .. st.title .. '}\\\\\\footnotesize ' .. st.sub) or ('\\textbf{' .. st.title .. '}')
+    tex.sprint(string.format('\\node[block%s] (n%d) {%s};', pos, i - 1, lbl))
+  end
+  for i = 1, #stages - 1 do
+    tex.sprint(string.format('\\draw[arrow] (n%d) -- (n%d);', i - 1, i))
+  end
+  local fb = trim(feedback or '')
+  if #fb > 0 and #stages >= 2 then
+    tex.sprint(string.format('\\draw[arrow,dashed] (n%d.south) -- ++(0,-0.8) -| node[pos=0.25,fill=white,draw,font=\\footnotesize] {%s} (n0.south);', #stages - 1, fb))
+  end
+  tex.sprint('\\end{tikzpicture}')
+end
+\end{luacode*}
+
+\newcommand{\engidiagram}[2][]{%
+  \directlua{engitikz.render(\luastringN{#1}, \luastringN{#2}, 'h')}%
+}
+\newcommand{\engiflowv}[2][]{%
+  \directlua{engitikz.render(\luastringN{#1}, \luastringN{#2}, 'v')}%
+}
+\endinput
